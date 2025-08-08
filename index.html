@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liberty Klaas | Portfolio</title>
+  <meta name="description" content="Portfolio of Liberty Klaas - Full Stack Developer & Call Center Specialist. Skilled in PHP, Laravel, HTML, CSS, JavaScript, and customer service.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); transition: background 0.4s ease, color 0.4s ease; overflow-x: hidden; }
+    :root { --bg: #fff; --text: #333; --primary: #4f46e5; --card: rgba(255,255,255,0.9); }
+    [data-theme="dark"] { --bg: #121212; --text: #eee; --card: rgba(0,0,0,0.6); }
+
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--card); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+    nav { display: flex; }
+    nav a { margin: 0 10px; text-decoration: none; color: var(--text); font-weight: bold; }
+    .theme-toggle, .menu-toggle { cursor: pointer; font-size: 20px; }
+    .menu-toggle { display: none; }
+
+    #particles-js { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+
+    .hero { text-align: center; padding: 100px 20px; position: relative; }
+    .hero img { width: 150px; height: 185px; border-radius: 50%; border: 4px solid var(--primary); object-fit: cover; }
+    .hero h1 { font-size: 2.5rem; margin: 15px 0; }
+    .typing { font-size: 1.3rem; font-weight: bold; color: var(--primary); text-shadow: 0 0 10px rgba(79,70,229,0.7); }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #4f46e5, #22c55e, #ec4899);
+      background-size: 300% 300%;
+      animation: gradientShift 6s infinite linear;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      box-shadow: 0 6px #3a36c8;
+      transition: all 0.2s ease;
+    }
+    .download-btn:active { transform: translateY(4px); box-shadow: 0 2px #3a36c8; }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #4f46e5, #22c55e, #ec4899);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s infinite linear;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    section { padding: 50px 20px; max-width: 1000px; margin: auto; opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+    section.visible { opacity: 1; transform: translateY(0); }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+
+    canvas { max-width: 100%; margin: 20px 0; }
+
+    .map iframe { width: 100%; height: 300px; border: none; border-radius: 12px; }
+
+    .back-to-top { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer; font-size: 18px; display: none; }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: linear-gradient(90deg, #4f46e5, #22c55e, #ec4899);
+      background-size: 300% 300%;
+      animation: gradientShift 6s infinite linear;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+    }
+    .whatsapp-btn i { font-size: 18px; margin-right: 6px; }
+
+    .background-toggle {
+      position: fixed;
+      bottom: 150px;
+      left: 20px;
+      background: linear-gradient(90deg, #4f46e5, #22c55e, #ec4899);
+      background-size: 300% 300%;
+      animation: gradientShift 6s infinite linear;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+    }
+    .background-toggle i { margin-right: 6px; font-size: 18px; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .project-card { background: var(--card); padding: 20px; border-radius: 12px; text-align: center; transform-style: preserve-3d; transition: transform 0.3s ease; }
+    .project-card img { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+
+    .testimonial-container { display: flex; transition: transform 0.8s ease-in-out; width: 300%; }
+    .testimonial-card { flex: 0 0 100%; text-align: center; padding: 15px; }
+    .testimonial-card img { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 10px; }
+    .testimonial-card p { font-style: italic; margin-bottom: 10px; }
+    .testimonial-card strong { color: var(--primary); }
+
+    @media(max-width: 768px){
+      nav { display: none; flex-direction: column; background: var(--card); position: absolute; top: 60px; right: 20px; padding: 10px; border-radius: 10px; }
+      nav.show { display: flex; }
+      .menu-toggle { display: block; }
+      .hero h1 { font-size: 1.8rem; }
+      .typing { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Liberty Klaas</strong></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    <div class="theme-toggle"><i class="fas fa-moon"></i></div>
+  </header>
+
+  <div id="particles-js"></div>
+  <div class="hero">
+    <img src="resumepicture.png" alt="Profile Picture">
+    <h1 class="gradient-text">Liberty Klaas</h1>
+    <p class="typing" id="typing"></p>
+    <a href="liberty klaas dev Resume.pdf_1.pdf" download class="download-btn"><i class="fas fa-download"></i> Download CV</a>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="card">
+      <h2 class="gradient-text">About Me</h2>
+      <p>Experienced PHP/Laravel Developer with 6 years in building scalable web applications. Skilled in database design, API integration, and front-end development. Also experienced in customer support and call center environments, ensuring high-quality service and communication.</p>
+      <h3>Education</h3>
+      <ul>
+        <li><strong>Richfield Graduate Institute of Technology:</strong> Diploma in Systems Development (2020–2022)</li>
+        <li><strong>Chris Hani Secondary High School:</strong> Matriculated (2016–2019)</li>
+      </ul>
+      <h3>Languages</h3>
+      <p>English, isiXhosa, Afrikaans</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="card">
+      <h2 class="gradient-text">Skills</h2>
+      <canvas id="devChart"></canvas>
+      <canvas id="callChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="card">
+      <h2 class="gradient-text">Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card"><img src="raul.jpg"><h3>Signs & Banner Service</h3><p>A responsive site showcasing VINYL SPECIALIST DESIGN | PRINT | INSTALL projects.</p></div>
+        <div class="project-card"><img src="NEW-PRIME-LOGO.svg"><h3>E-commerce Platform</h3><p>Laravel-based e-commerce site with payment integration and advertisement.</p></div>
+        <div class="project-card"><img src="j fade.jpg"><h3>Responsive beauty, cosmetic & personal care website</h3><p>WhatsApp chatbot using Cloud API and AI responses.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="card">
+      <h2 class="gradient-text">Testimonials</h2>
+      <div class="testimonial-container" id="testimonialSlider">
+        <div class="testimonial-card"><img src="chris crop.JPG"><p>"Liberty is an outstanding developer who delivers on time!"</p><strong>- John Doe</strong></div>
+        <div class="testimonial-card"><img src="chris crop.JPG"><p>"Great communication and problem-solving skills. Highly recommended!"</p><strong>- Sarah Smith</strong></div>
+        <div class="testimonial-card"><img src="chris crop.JPG"><p>"Professional and skilled. Liberty exceeded our expectations!"</p><strong>- Michael Brown</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="card">
+      <h2 class="gradient-text">Contact</h2>
+      <p><i class="fas fa-map-marker-alt"></i> 168 Long Street, Cape Town</p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:libertyklaass@gmail.com">libertyklaass@gmail.com</a></p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+27642506942">+27 64 250 6942</a></p>
+      <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/liberty-klaas-639052258" target="_blank">LinkedIn</a></p>
+      <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2547.6390631045015!2d18.4137753!3d-33.9247265!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc67657844a953%3A0x94c769f152075a02!2s168%20Long%20St%2C%20Cape%20Town%20City%20Centre%2C%20Cape%20Town%2C%208000!5e1!3m2!1sen!2sza!4v1754212646339!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <a href="https://wa.me/27642506942" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Chat</a>
+  <button class="background-toggle" id="bgToggle"><i class="fas fa-magic"></i> Toggle BG</button>
+  <button class="back-to-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Music Player -->
+  <div class="music-player" style="position: fixed; bottom: 220px; right: 20px; background: var(--card); padding: 10px; border-radius: 12px; display: flex; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index:1000;">
+    <button id="playPauseBtn" style="background: var(--primary); color:#fff; border:none; padding:8px 12px; border-radius:8px; margin-right:10px; cursor:pointer;">
+      <i class="fas fa-play"></i>
+    </button>
+    <span>Music</span>
+  </div>
+  <audio id="bgMusic" loop>
+    <source src="Shut up My Moms Calling.mp3" type="audio/mp3">
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+  <script>
+    // Particles.js
+    particlesJS("particles-js", { particles: { number: { value: 80 }, color: { value: "#4f46e5" }, shape: { type: "circle" }, opacity: { value: 0.5 }, size: { value: 3 }, line_linked: { enable: true, color: "#4f46e5" }, move: { enable: true, speed: 3 } }, interactivity: { events: { onhover: { enable: true, mode: "repulse" } } }, retina_detect: true });
+
+    // Dark/Light mode toggle with localStorage
+    const toggleBtn = document.querySelector('.theme-toggle i');
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme) { document.body.dataset.theme = currentTheme; toggleBtn.className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'; }
+    toggleBtn.addEventListener('click', () => {
+      if (document.body.dataset.theme === 'dark') { document.body.dataset.theme = ''; localStorage.setItem('theme', ''); toggleBtn.className = 'fas fa-moon'; }
+      else { document.body.dataset.theme = 'dark'; localStorage.setItem('theme', 'dark'); toggleBtn.className = 'fas fa-sun'; }
+      toggleBtn.style.transform = 'rotate(180deg)'; setTimeout(() => toggleBtn.style.transform = 'rotate(0deg)', 300);
+    });
+
+    // Background mode toggle
+    const bgToggleBtn = document.getElementById('bgToggle');
+    let bgMode = localStorage.getItem('bgMode') || 'particles';
+    function setBackground(mode) {
+      if (mode === 'particles') { document.getElementById('particles-js').style.display = 'block'; document.body.style.background = 'var(--bg)'; bgToggleBtn.innerHTML = '<i class="fas fa-magic"></i> Static BG'; }
+      else { document.getElementById('particles-js').style.display = 'none'; document.body.style.background = 'linear-gradient(135deg, #4f46e5, #22c55e)'; bgToggleBtn.innerHTML = '<i class="fas fa-magic"></i> 3D BG'; }
+      localStorage.setItem('bgMode', mode);
+    }
+    bgToggleBtn.addEventListener('click', () => { bgMode = bgMode === 'particles' ? 'static' : 'particles'; setBackground(bgMode); });
+    setBackground(bgMode);
+
+    // Mobile menu toggle
+    document.querySelector('.menu-toggle').addEventListener('click', () => { document.querySelector('nav').classList.toggle('show'); });
+
+    // Back to top button + Fade-in sections
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+      document.querySelectorAll('section').forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) sec.classList.add('visible');
+      });
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Typing effect
+    const typingEl = document.getElementById('typing');
+    const roles = ["Full Stack Developer", "Call Center Specialist", "Problem Solver"];
+    let i = 0, j = 0, currentRole = "", isDeleting = false;
+    function type() {
+      if (!isDeleting && j <= roles[i].length) currentRole = roles[i].substring(0, j++);
+      else if (isDeleting && j >= 0) currentRole = roles[i].substring(0, j--);
+      typingEl.textContent = currentRole;
+      if (!isDeleting && j === roles[i].length) { isDeleting = true; setTimeout(type, 2000); }
+      else if (isDeleting && j === 0) { isDeleting = false; i = (i + 1) % roles.length; setTimeout(type, 200); }
+      else setTimeout(type, isDeleting ? 50 : 100);
+    } type();
+
+    // Charts
+    new Chart(document.getElementById('devChart'), { type: 'bar', data: { labels: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'], datasets: [{ label: 'Developer Skills %', data: [90,85,80,95,90], backgroundColor: '#4f46e5' }] }, options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } } });
+    new Chart(document.getElementById('callChart'), { type: 'bar', data: { labels: ['Communication', 'Problem Solving', 'Customer Service', 'Time Mgmt'], datasets: [{ label: 'Call Center Skills %', data: [95,85,90,80], backgroundColor: '#22c55e' }] }, options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } } });
+
+    // Testimonial slider
+    const slider = document.getElementById('testimonialSlider');
+    let index = 0;
+    setInterval(() => {
+      index = (index + 6) % 8; // Assuming 8 testimonials, adjust as needed
+      slider.style.transition = 'transform 0.30s ease-in-out';
+      slider.style.transform = `translateX(-${index * 45}%)`;
+     }, 8000);
+
+    // Music Player
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = localStorage.getItem('musicPlaying') === 'true';
+    if (isPlaying) { bgMusic.play(); playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>'; }
+    playPauseBtn.addEventListener('click', () => {
+      if (bgMusic.paused) { bgMusic.play(); playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>'; localStorage.setItem('musicPlaying', 'true'); }
+      else { bgMusic.pause(); playPauseBtn.innerHTML = '<i class="fas fa-play"></i>'; localStorage.setItem('musicPlaying', 'false'); }
+    });
+
+    // 3D tilt on project cards
+    VanillaTilt.init(document.querySelectorAll(".project-card"), { max: 15, speed: 400, glare: true, "max-glare": 0.3 });
+  </script>
+</body>
+</html>
